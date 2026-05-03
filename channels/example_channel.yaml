@@ -1,0 +1,11 @@
+# FindFlow Custom Channel Example
+# Usage: findflow custom -c example_channel.yaml "query"
+
+name: k8s_pods
+description: Search Kubernetes pods across namespaces
+source:
+  type: command
+  value: "kubectl get pods --all-namespaces --no-headers 2>/dev/null || echo 'kubectl not found'"
+transform:
+  - type: strip
+  - type: unique
